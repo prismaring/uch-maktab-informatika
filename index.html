@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3-MAKTAB | Informatika</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#141d32;--text:#f5f7ff;--muted:#9eabc4;--accent:#5797ff}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+    button,input{font:inherit} button{cursor:pointer} .top{height:72px;position:sticky;top:0;z-index:10;background:#111a2d;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid #26324a;gap:12px}
+    .brand{font-size:21px;font-weight:bold}.brand span{color:var(--accent)}
+    .search{display:flex;max-width:490px;width:100%;gap:7px}.search input{width:100%;padding:12px 16px;border-radius:25px;border:1px solid #34435f;background:#202c43;color:white;outline:none}
+    .primary,.search button{border:0;border-radius:12px;background:linear-gradient(120deg,#347dff,#8054e9);color:white;padding:12px 16px}
+    .layout{display:flex;min-height:calc(100vh - 72px)} aside{width:220px;background:#111a2d;padding:18px 12px;flex-shrink:0;border-right:1px solid #26324a}
+    .nav{display:flex;flex-direction:column;gap:8px}.nav button{border:0;background:transparent;color:#b9c6df;padding:14px;text-align:left;border-radius:12px}
+    .nav button:hover,.nav button.active{background:#253c64;color:white} main{flex:1;min-width:0;padding:25px;max-width:1500px;margin:auto;width:100%}
+    .page{display:none}.page.active{display:block}.hero{padding:38px 30px;border-radius:22px;background:linear-gradient(115deg,#173b78,#48338d,#192b55);margin-bottom:30px}
+    .hero h1{font-size:34px;margin:8px 0}.hero p{color:#d7e2ff;max-width:620px;line-height:1.7}.tag{color:#83b5ff;font-weight:bold;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}.stat,.card,.panel{background:var(--panel);border:1px solid #263651;border-radius:16px;padding:17px}
+    .stat strong{font-size:23px;display:block;margin-bottom:7px}.muted{color:var(--muted)}
+    .heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 15px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+    .filters button{border:1px solid #34435f;background:#17233b;color:#cbd7ec;padding:9px 14px;border-radius:22px}.filters button.active{background:#286ce0;color:white}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{padding:0;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#5689e8}
+    .cover{height:130px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#174e91,#643c9c)}.cardbody{padding:15px}
+    .cardbody h3{margin:5px 0 10px}.cardbody p{color:var(--muted);font-size:13px;line-height:1.6;min-height:40px}.cardbody button{border:0;background:#263e66;color:white;padding:10px 13px;border-radius:9px;margin-top:5px}.cardbody .save{float:right}
+    .panel{padding:24px;line-height:1.8;margin-bottom:18px}.answer{display:block;width:100%;text-align:left;margin:10px 0;padding:13px;background:#1d2a42;border:1px solid #364762;color:white;border-radius:10px}.answer.correct{border-color:#28c78b;background:#174a40}.answer.wrong{border-color:#ef6464;background:#522b36}
+    footer{text-align:center;padding:35px;color:var(--muted)}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}aside{width:180px}}
+    @media(max-width:600px){.top{height:auto;padding:10px;flex-wrap:wrap}.search{order:3;max-width:none}.layout{display:block}aside{width:100%;padding:7px;border-right:0}.nav{flex-direction:row;overflow-x:auto}.nav button{white-space:nowrap;padding:11px;font-size:12px}main{padding:14px}.hero{padding:24px 18px}.hero h1{font-size:25px}.stats{gap:7px}.stat{padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:95px;font-size:40px}.cardbody{padding:10px}.cardbody h3{font-size:14px}.cardbody p{font-size:12px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🎓 <span>3-MAKTAB</span></div>
+    <div class="search"><input id="search" placeholder="Mavzuni qidiring..."><button onclick="searchTopic()">🔍</button></div>
+    <button class="primary" onclick="go('settings')">⚙️</button>
+  </header>
+  <div class="layout">
+    <aside><nav class="nav">
+      <button class="active" onclick="go('home',this)">🏠 Bosh sahifa</button>
+      <button onclick="go('courses',this)">📚 Mavzular</button>
+      <button onclick="go('tests',this)">📝 Testlar</button>
+      <button onclick="go('practice',this)">💻 Amaliyot</button>
+      <button onclick="go('saved',this)">⭐ Saqlangan</button>
+      <button onclick="go('about',this)">ℹ️ Sayt haqida</button>
+    </nav></aside>
+    <main>
+      <section id="home" class="page active">
+        <div class="hero"><span class="tag">BILIM OLISH PLATFORMASI</span><h1>3-MAKTAB INFORMATIKA</h1><p>Kompyuter, texnologiya va dasturlash olamini o‘rganing. Bilim sari birinchi qadamni bugun boshlang!</p><button class="primary" onclick="go('courses')">Darslarni boshlash →</button></div>
+        <div class="stats"><div class="stat"><strong>24+</strong><small>Informatika mavzusi</small></div><div class="stat"><strong>10</strong><small>Test savoli</small></div><div class="stat"><strong>100%</strong><small>O‘rganish imkoniyati</small></div></div>
+        <div class="heading"><h2>🔥 Mashhur mavzular</h2><button class="primary" onclick="go('courses')">Barchasi →</button></div><div class="grid" id="homeGrid"></div>
+      </section>
+      <section id="courses" class="page"><h1>📚 Informatika darslari</h1><div class="filters" id="filters"></div><div class="grid" id="courseGrid"></div></section>
+      <section id="detail" class="page"><button class="primary" onclick="go('courses')">← Orqaga</button><div id="lessonDetail" class="panel"></div></section>
+      <section id="tests" class="page"><h1>📝 Bilimingizni sinang</h1><div class="panel"><div id="quiz"></div><button class="primary" onclick="nextQuestion()">Keyingi savol →</button><p id="score"></p></div></section>
+      <section id="practice" class="page"><h1>💻 Amaliy mashg‘ulotlar</h1><div class="grid"><div class="card"><div class="cover">🌐</div><div class="cardbody"><h3>HTML asoslari</h3><p>Veb-sahifa tuzilishini o‘rganing.</p><button onclick="practice('HTML sahifa yaratish uchun &lt;h1&gt;, &lt;p&gt; va &lt;a&gt; teglaridan foydalaniladi.')">Boshlash</button></div></div><div class="card"><div class="cover">⌨️</div><div class="cardbody"><h3>Klaviatura</h3><p>Asosiy tugmalarni o‘rganing.</p><button onclick="practice('Enter — tasdiqlash, Space — bo‘sh joy, Backspace — o‘chirish.')">Boshlash</button></div></div><div class="card"><div class="cover">📊</div><div class="cardbody"><h3>Excel</h3><p>Jadval formulalarini o‘rganing.</p><button onclick="practice('Excelda =SUM(A1:A5) A1—A5 kataklar yig‘indisini hisoblaydi.')">Boshlash</button></div></div></div><div id="practiceResult" class="panel">Mashg‘ulotni tanlang.</div></section>
+      <section id="saved" class="page"><h1>⭐ Saqlangan mavzular</h1><div class="grid" id="savedGrid"></div></section>
+      <section id="about" class="page"><h1>ℹ️ 3-MAKTAB haqida</h1><div class="panel"><h2>3-MAKTAB INFORMATIKA</h2><p>Ushbu platforma o‘quvchilarning informatika faniga bo‘lgan qiziqishini oshirish maqsadida yaratilgan.</p><h3>Sayt yaratuvchisi</h3><p><b>Andijonov Nurilloh</b></p><p>3-maktab · 8-B sinf</p></div></section>
+      <section id="settings" class="page"><h1>⚙️ Sozlamalar</h1><div class="panel"><h2>Andijonov Nurilloh</h2><p>3-maktab · 8-B sinf · Informatika</p><p>Do‘sti: Abdurahmon</p></div></section>
+      <footer>© 2026 3-MAKTAB | Andijonov Nurilloh</footer>
+    </main>
+  </div>
+  <script>
+    const topics=[
+      ["Informatika faniga kirish","Informatika axborotlarni yig‘ish, saqlash, qayta ishlash va uzatish usullarini o‘rganuvchi fan.","📚","Asoslar"],
+      ["Kompyuter va qurilmalar","Kompyuter ma'lumotlarni qayta ishlaydigan elektron qurilma. U monitor, tizim bloki, klaviatura va sichqonchadan iborat.","💻","Kompyuter"],
+      ["Axborot va uning turlari","Axborot matn, rasm, tovush va video ko‘rinishida bo‘lishi mumkin.","📡","Asoslar"],
+      ["Axborot o‘lchov birliklari","Bit — eng kichik axborot birligi. 8 bit 1 baytga teng.","📊","Asoslar"],
+      ["Operatsion tizim","Operatsion tizim kompyuter qurilmalarini boshqaradi. Windows, Linux va macOS misollardir.","🖥️","Kompyuter"],
+      ["Fayl va papkalar","Fayl ma'lumot saqlanadigan obyekt; papka fayllarni tartib bilan saqlashga yordam beradi.","📁","Kompyuter"],
+      ["Klaviatura","Klaviatura matn va buyruqlar kiritish uchun ishlatiladi.","⌨️","Kompyuter"],
+      ["Internet","Internet butun dunyo bo‘ylab kompyuterlarni bog‘lovchi global tarmoqdir.","🌐","Internet"],
+      ["Brauzerlar","Chrome, Firefox va Edge internet sahifalarini ochishga yordam beradi.","🌍","Internet"],
+      ["Elektron pochta","Elektron pochta internet orqali xabar va fayllar yuborish xizmatidir.","✉️","Internet"],
+      ["Axborot xavfsizligi","Ma'lumotlarni ruxsatsiz foydalanishdan himoya qilish usullari.","🔐","Xavfsizlik"],
+      ["Kompyuter viruslari","Zararli dasturlar kompyuterga yoki fayllarga zarar yetkazishi mumkin.","🦠","Xavfsizlik"],
+      ["Algoritm","Algoritm — masalani yechish uchun bajariladigan ketma-ket ko‘rsatmalar.","🧠","Dasturlash"],
+      ["Blok-sxema","Blok-sxema algoritm bosqichlarini geometrik shakllar orqali ifodalaydi.","🔷","Dasturlash"],
+      ["Dasturlash tillari","Python, Java va C++ — kompyuterga buyruq berish tillaridir.","⌨️","Dasturlash"],
+      ["HTML asoslari","HTML veb-sahifaning tuzilishini yaratish uchun ishlatiladi.","🌐","Dasturlash"],
+      ["CSS asoslari","CSS veb-sahifaning ranglari, o‘lchami va ko‘rinishini bezaydi.","🎨","Dasturlash"],
+      ["JavaScript","JavaScript sahifaga interaktiv harakatlar qo‘shadi.","⚡","Dasturlash"],
+      ["Microsoft Word","Word matnli hujjatlarni yaratish, tahrirlash va saqlash dasturidir.","📄","Dasturlar"],
+      ["Microsoft Excel","Excel jadvallar tuzish, hisob-kitob va diagrammalar yaratadi.","📊","Dasturlar"],
+      ["Microsoft PowerPoint","PowerPoint slaydli taqdimotlar yaratish dasturidir.","📽️","Dasturlar"],
+      ["Kompyuter tarmoqlari","Kompyuter tarmog‘i qurilmalar o‘rtasida ma'lumot almashish imkonini beradi.","🔗","Internet"],
+      ["Sun'iy intellekt","Sun'iy intellekt kompyuterga ayrim aqliy vazifalarni bajarish imkonini beradi.","🤖","Texnologiya"],
+      ["3D grafika","3D grafika obyektlarni uch o‘lchamli ko‘rinishda yaratadi.","🧊","Texnologiya"]
+    ];
+    let category="Barchasi",saved=JSON.parse(localStorage.getItem("savedTopics")||"[]"),current=0,points=0,answered=false;
+    function card(t,i){return `<div class="card"><div class="cover">${t[2]}</div><div class="cardbody"><small class="muted">${t[3]}</small><h3>${t[0]}</h3><p>${t[1]}</p><button onclick="openTopic(${i})">Darsni ochish →</button><button class="save" onclick="toggleSave(${i})">☆</button></div></div>`}
+    function render(){let list=topics.map((t,i)=>({t,i})).filter(x=>category==="Barchasi"||x.t[3]===category);document.getElementById("courseGrid").innerHTML=list.map(x=>card(x.t,x.i)).join("");document.getElementById("homeGrid").innerHTML=topics.slice(0,6).map((t,i)=>card(t,i)).join("");document.getElementById("savedGrid").innerHTML=saved.map(i=>card(topics[i],i)).join("")||"<p>Hali mavzu saqlanmagan.</p>"}
+    function makeFilters(){let cats=["Barchasi",...new Set(topics.map(t=>t[3]))];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="${c===category?'active':''}" onclick="filter('${c}')">${c}</button>`).join("")}
+    function filter(c){category=c;makeFilters();render()}
+    function go(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");window.scrollTo(0,0)}
+    function openTopic(i){let t=topics[i];document.getElementById("lessonDetail").innerHTML=`<h1>${t[2]} ${t[0]}</h1><p>${t[1]}</p><h3>💡 Eslab qoling</h3><p>${t[0]} — informatikaning muhim mavzularidan biri. Asosiy tushunchalarni daftaringizga yozib oling.</p><button class="primary" onclick="toggleSave(${i})">⭐ Saqlash</button>`;go("detail")}
+    function toggleSave(i){saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];localStorage.setItem("savedTopics",JSON.stringify(saved));render()}
+    function searchTopic(){let q=document.getElementById("search").value.toLowerCase().trim();let found=topics.map((t,i)=>({t,i})).filter(x=>x.t.join(" ").toLowerCase().includes(q));document.getElementById("courseGrid").innerHTML=found.map(x=>card(x.t,x.i)).join("")||"<p>Bu mavzu topilmadi.</p>";go("courses")}
+    function practice(text){document.getElementById("practiceResult").innerHTML=`<h2>Amaliy mashq</h2><p>${text}</p>`}
+    const questions=[
+      ["Kompyuterning asosiy qurilmalaridan biri?",["Monitor","Daraxt","Daftar"],0],
+      ["HTML nima uchun ishlatiladi?",["Rasm chizish","Veb-sahifa yaratish","Musiqa tinglash"],1],
+      ["1 bayt necha bit?",["4","8","16"],1],
+      ["Internet nima?",["Global tarmoq","Matn muharriri","Kalkulyator"],0],
+      ["Algoritm nima?",["Rasm","Ketma-ket ko‘rsatmalar","Kompyuter qurilmasi"],1],
+      ["Excel qanday dastur?",["Jadval dasturi","Brauzer","O‘yin"],0],
+      ["CSS nima qiladi?",["Saytni bezaydi","Internetni o‘chiradi","Faylni o‘chiradi"],0],
+      ["Klaviatura nima uchun kerak?",["Ma'lumot kiritish","Rasm ko‘rish","Ovoz eshitish"],0],
+      ["Brauzer nima?",["Internet sahifalarini ochadi","Matn chop etadi","Kompyuterni yig‘adi"],0],
+      ["PowerPoint nima uchun kerak?",["Taqdimot yaratish","Virus yozish","Fayl o‘chirish"],0]
+    ];
+    function drawQuiz(){let q=questions[current];answered=false;document.getElementById("quiz").innerHTML=`<small>Savol ${current+1} / ${questions.length}</small><h3>${q[0]}</h3>`+q[1].map((a,i)=>`<button class="answer" onclick="checkAnswer(${i},this)">${a}</button>`).join("");document.getElementById("score").innerText="To‘g‘ri javoblar: "+points}
+    function checkAnswer(i,el){if(answered)return;answered=true;let q=questions[current];document.querySelectorAll(".answer")[q[2]].classList.add("correct");if(i===q[2])points++;else el.classList.add("wrong");document.getElementById("score").innerText="To‘g‘ri javoblar: "+points}
+    function nextQuestion(){if(!answered){alert("Avval javobni tanlang!");return}current++;if(current>=questions.length){document.getElementById("quiz").innerHTML="<h2>Test yakunlandi! 🎉</h2><p>Natijangiz: "+points+"/"+questions.length+"</p>";document.getElementById("score").innerText="Test tugadi.";current=0;points=0;return}drawQuiz()}
+    makeFilters();render();drawQuiz();
+  </script>
+</body>
+</html>
